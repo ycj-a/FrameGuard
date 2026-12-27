@@ -117,7 +117,9 @@ function analyzer(meta,cfg) {
       }
     } else if((m=s.match(/black_start:([\d.e+-]+)\s+black_end:([\d.e+-]+)/))){
       const a=+m[1];let b=+m[2];
-      if(Math.abs(meta.videoEnd-b-fd)<fd*.2) b=meta.videoEnd;
+      // Containers without a video duration may include an AAC padding tail.
+      const tail=meta.videoEnd-b;
+      if(tail>=fd*.8 && tail<=fd*1.2+(meta.hz?1024/meta.hz:0)) b=meta.videoEnd;
       if(b-a+.00001>=cfg.black) mark('black',a,b);
     } else if ((m=s.match(/lavfi.freezedetect.freeze_start:\s*([\d.e+-]+)/))) freeze=+m[1];
     else if ((m=s.match(/lavfi.freezedetect.freeze_end:\s*([\d.e+-]+)/))&&freeze!==null){
