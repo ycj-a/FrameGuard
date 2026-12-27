@@ -1,8 +1,8 @@
-# Local build components
+# FrameGuard dependencies
 
-This build is for local evaluation. The source repository excludes third-party binaries and portable builds. No project license has been selected.
+FrameGuard code, artwork, original demo and documentation are provided under the [MIT license](LICENSE). Third-party components retain their own licenses.
 
-- Electron 43.3.0 for Windows x64 came from the existing Electron cache on this PC. The original runtime license is in `LICENSE` next to the executable. Chromium notices are in `LICENSES.chromium.html`.
-- FFmpeg 7.1 essentials build and FFprobe 4.0.2 were copied from the existing tools on this PC. Their own license messages are saved in `resources/app/bin/ffmpeg-LICENSE.txt` and `resources/app/bin/ffprobe-LICENSE.txt`. Both identify themselves as GPL v3 or later. The application runs them as separate local processes.
-- The sample film and test signal were generated for this project. The sample generator uses NumPy, Pillow and OpenCV during development. UI tests use Playwright.
-- Before any public release, select a project license and review dependencies, security updates, binary provenance, media codec rights and redistribution requirements. The local ZIP does not include corresponding upstream source archives.
+- The Windows portable release includes Electron 43.3.0 x64. See LICENSE.electron.txt and LICENSES.chromium.html in the ZIP. [Electron source](https://github.com/electron/electron/tree/v43.3.0).
+- The public ZIP excludes standalone FFmpeg and FFprobe. FrameGuard launches them as separate local processes. If absent, the user may obtain [Gyan's FFmpeg 9.1 Essentials build](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) from the upstream project or supply its ZIP locally. See the upstream license and notices in that archive. SHA-256 for ffmpeg-9.1-essentials_build.zip is b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd.
+- The local tools/build.ps1 script copies your existing FFmpeg tools for personal use. For the public portable build use tools/portable.ps1.
+- Playwright is used for testing. Python, Pillow, NumPy and OpenCV are used to regenerate the sample. These development dependencies are not bundled.

@@ -11,7 +11,9 @@ const {render}=require('./report.cjs');
 const root=path.resolve(__dirname,'..');
 const ui=pathToFileURL(path.join(root,'ui','index.html')).href;
 const demo=path.join(root,'assets','Stillwater.mp4');
-const bin=engine.locate(path.join(root,'bin'));
+const bootstrap=require('./bootstrap.cjs');
+const toolsDir=path.join(root,bootstrap.folder,'bin');
+const bin=engine.locate(fs.existsSync(toolsDir)?toolsDir:path.join(root,'bin'));
 const media=new Map();
 const ext=new Set(engine.extensions.map(e=>'.'+e));
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'FrameGuard-'));
@@ -226,7 +228,7 @@ function listen(){
     }
   });
 }
-app.whenReady().then(()=>{
+app.whenReady().then(async()=>{
   Menu.setApplicationMenu(null);
   protocol.handle('fg',mediaResponse);
   listen();
@@ -238,7 +240,14 @@ app.whenReady().then(()=>{
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   win.webContents.on('will-navigate',e=>e.preventDefault());
   win.webContents.session.setPermissionRequestHandler((wc,permission,cb)=>cb(permission==='fullscreen' && wc===win.webContents && wc.getURL()===ui));
-  win.once('ready-to-show',()=>win.show());
+  if(app.isPackaged&&(!bin.ffmpeg||!bin.ffprobe)){
+    const setupURL=path.join(root,'ui','setup.html');
+    await win.loadFile(setupURL);
+    win.show();
+    const ready=await bootstrap.setup(win,root);
+    if(!ready||win.isDestroyed())return app.quit();
+    Object.assign(bin,engine.locate(ready));
+  }else win.once('ready-to-show',()=>win.show());
   win.loadFile(path.join(root,'ui','index.html'));
 });
 app.on('window-all-closed',()=>app.quit());

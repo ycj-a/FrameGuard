@@ -2,6 +2,7 @@
   "name": "frameguard-desktop",
   "productName": "FrameGuard",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "description": "Offline video preflight for Windows",
   "main": "src/main.cjs",

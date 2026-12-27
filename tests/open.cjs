@@ -3,7 +3,7 @@ const path=require('node:path'),fs=require('node:fs');
 module.exports=async function open(args=[],packaged=false){
  const root=path.resolve(__dirname,'..');
  const vendor=path.join(root,'vendor','electron','electron.exe');
- const exe=packaged?path.join(root,'dist','FrameGuard','FrameGuard.exe'):fs.existsSync(vendor)?vendor:require('electron');
+ const exe=process.env.FRAMEGUARD_TEST_EXE||(packaged?path.join(root,'dist','FrameGuard','FrameGuard.exe'):fs.existsSync(vendor)?vendor:require('electron'));
  fs.mkdirSync(path.join(root,'work'),{recursive:true});
  const profile=fs.mkdtempSync(path.join(root,'work','test-profile-'));
  const extra=['--user-data-dir='+profile,'--disable-gpu','--disable-dev-shm-usage'];

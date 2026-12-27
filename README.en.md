@@ -4,6 +4,12 @@ Offline video quality checks for Windows x64 · v0.1.0
 
 [简体中文](README.md) · [Example CSV](docs/Example.csv) · [Validation notes](docs/验证.md)
 
+[**Download portable Windows x64**](https://github.com/ycj-a/FrameGuard/releases/download/v0.1.0/FrameGuard-0.1.0-win-x64.zip) · [MIT license](LICENSE)
+
+Extract into a writable folder and open **FrameGuard.exe**. No Node.js installation is required. If FFmpeg and FFprobe are missing, the first launch offers to download and verify the 114 MiB FFmpeg 9.1 Essentials build from GitHub or import the same ZIP locally. Extraction uses Windows 10/11 tar.exe. Scanning works offline. This portable build is unsigned.
+
+Developers can run `pwsh -File tools/portable.ps1` to build the public ZIP.
+
 ![FrameGuard running an offline scan](docs/studio-en.png)
 
 ## Start from the GitHub source

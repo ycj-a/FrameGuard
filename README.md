@@ -4,6 +4,12 @@
 
 [English](README.en.md) · [示例报告](docs/示例质检报告.html) · [测试记录](docs/验证.md)
 
+[**下载 Windows x64 免安装版**](https://github.com/ycj-a/FrameGuard/releases/download/v0.1.0/FrameGuard-0.1.0-win-x64.zip) · [MIT 许可证](LICENSE)
+
+完整解压到可写目录，打开 **FrameGuard.exe**，无需安装 Node.js。已有 FFmpeg 和 FFprobe 的电脑可直接离线使用。缺少工具时，首次启动可从 GitHub 下载并校验约 114 MiB 的 FFmpeg 9.1 Essentials，或手动选择同一 ZIP。需要 Windows 10/11 自带的 tar.exe。之后可离线使用。公开版未签名。
+
+开发者使用 `pwsh -File tools/portable.ps1` 生成公开版。
+
 ![帧卫士的媒体队列、时间线和检测结果](docs/studio-zh.png)
 
 ## 从 GitHub 下载后启动
@@ -56,7 +62,7 @@ npm start
 
 ## 从源码运行
 
-使用 Windows x64、Node.js 24、Electron 43.3.0、FFmpeg 和 FFprobe。源码可使用本机 `vendor\electron`，或在本地安装 `package.json` 的开发依赖后执行 `npm start`。依赖已在本机准备好的情况下可直接使用随附启动入口。FFmpeg 依次从应用的 bin、环境变量 FRAMEGUARD_FFMPEG_DIR和 PATH查找。
+使用 Windows x64、Node.js 24、Electron 43.3.0、FFmpeg 和 FFprobe。源码可使用本机 `vendor\electron`，或在本地安装 `package.json` 的开发依赖后执行 `npm start`。依赖已在本机准备好的情况下可直接使用随附启动入口。FFmpeg 依次从应用的 bin、环境变量 FRAMEGUARD_FFMPEG_DIR 和 PATH 查找。
 
 ```powershell
 node --test tests/core.test.cjs
