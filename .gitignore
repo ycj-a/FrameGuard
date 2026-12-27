@@ -1,0 +1,10 @@
+dist/
+work/
+vendor/
+node_modules/
+bin/
+*.lnk
+*.log
+__pycache__/
+.env
+.env.*

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' fg: data:; media-src fg:; object-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>FrameGuard · 帧卫士</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="labels.js"></script><script defer src="icons.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="../assets/mark.png" alt="">FrameGuard<span class="brand-cn" data-t="app"></span></div>
+  <div class="top-actions">
+    <button id="settingsBtn" class="plain" data-icon="sliders"><span data-t="settings"></span><i id="customDot" hidden></i></button>
+    <button id="language" data-hint="lang" class="plain" data-icon="globe"><span>EN</span></button>
+    <button id="help" data-hint="help" class="plain icon" data-icon="help"></button>
+    <div class="divider"></div>
+    <button id="export" class="primary" data-icon="export" disabled><span data-t="export"></span><i data-icon="down"></i></button>
+    <div id="exportMenu" class="popup" hidden>
+      <button data-format="html" data-icon="doc"><div><strong data-t="html"></strong><small data-t="print"></small></div></button>
+      <button data-format="csv" data-icon="sheet"><div><strong data-t="csv"></strong><small data-t="sheet"></small></div></button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside class="queue panel">
+    <div class="pane-title"><h2 data-t="queue"></h2><span id="count" class="counter">0</span>
+      <div class="grow"></div><button id="clear" data-hint="clear" class="icon plain" data-icon="trash"></button></div>
+    <div class="import">
+      <button id="choose" data-hint="fileHint"><i data-icon="plus"></i><span data-t="add"></span></button>
+      <button id="folder" class="icon" data-hint="folder" data-icon="folder"></button>
+    </div>
+    <div id="items" class="scroll"></div>
+    <div id="dropZone"><button id="dropBrowse" data-icon="upload"><strong data-t="drop"></strong><small data-t="subdirs"></small></button></div>
+    <div class="queue-bottom">
+      <div class="progress-line"><span id="queueLabel"></span><span id="queueNum"></span></div>
+      <div class="progress"><div id="queueFill"></div></div>
+      <button id="scan"></button>
+    </div>
+  </aside>
+  <section class="desk">
+    <div class="player-head"><i data-icon="film"></i><strong id="clipName"></strong><span id="demoTag" class="badge" data-t="demo" data-hint="sampleInfo" hidden></span><span id="proxy" class="badge" data-t="proxy" hidden></span><div class="grow"></div><span id="clipSummary"></span></div>
+    <div id="viewer" class="viewer">
+      <div id="picture">
+        <video id="video" preload="auto" playsinline disablepictureinpicture></video>
+        <div id="overlay"><div class="empty-art" data-icon="media"></div><span data-t="select"></span><button id="tryDemo" data-t="sample"></button></div>
+        <div id="videoMessage" hidden></div>
+      </div>
+      <div class="transport">
+        <div class="clock"><b id="now">00:00:00.000</b><span>/</span><span id="duration">00:00:00.000</span></div>
+        <div class="controls">
+          <button class="icon plain" id="back" data-hint="back" data-icon="prevFlag"></button>
+          <button class="icon plain" id="prev" data-hint="prev" data-icon="prev"></button>
+          <button id="play" class="icon" data-hint="play" data-icon="play"></button>
+          <button class="icon plain" id="next" data-hint="next" data-icon="next"></button>
+          <button class="icon plain" id="forward" data-hint="forward" data-icon="nextFlag"></button>
+        </div>
+        <div class="audio-controls">
+          <button class="icon plain" id="mute" data-hint="vol" data-icon="volume"></button>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value=".55" aria-label="Volume">
+          <button id="fullscreen" class="icon plain" data-hint="full" data-icon="full"></button>
+        </div>
+      </div>
+      <input type="range" id="fullSeek" min="0" max="10000" step="1" value="0" data-hint="position">
+    </div>
+    <section class="timeline">
+      <div class="timeline-head"><h2 data-t="timeline"></h2><div class="grow"></div><div id="legend"></div></div>
+      <div id="track" tabindex="0" role="slider" aria-valuemin="0" data-hint="position">
+        <div id="ticks"></div>
+        <div id="thumbnails"></div>
+        <canvas id="wave"></canvas>
+        <div id="regions"></div><div id="needle"></div>
+        <span id="hoverTime" hidden></span>
+      </div>
+    </section>
+  </section>
+  <aside class="inspect panel">
+    <div class="tabs">
+      <button data-tab="results" class="active"><span data-t="results"></span><span id="issueTotal" class="counter">0</span></button>
+      <button data-tab="detail"><span data-t="detail"></span></button>
+    </div>
+    <section id="results">
+      <div id="levels"></div>
+      <div id="findHead">
+        <span id="openLabel"></span>
+        <button id="filter"><span></span><i data-icon="down"></i></button>
+        <div id="filterMenu" class="popup" hidden></div>
+      </div>
+      <div id="issues" class="scroll"></div>
+      <div class="footnote"><i data-icon="info"></i><span data-t="reviewHint"></span></div>
+    </section>
+    <div id="detail" class="scroll" hidden></div>
+  </aside>
+</main>
+<footer>
+  <span id="online"><span class="light"></span><span data-t="local"></span></span><i></i>
+  <span id="status"></span><div class="grow"></div><span id="profile"></span><i></i>
+  <button id="hotkeys" data-hint="keys" data-icon="keys"><span data-t="keys"></span></button><i></i><span id="version">v0.1.0</span>
+</footer>
+<dialog id="modal"><form id="modalForm"><div class="modal-head"><h2 id="modalTitle"></h2><button type="button" class="icon plain" id="closeModal" data-icon="x" data-hint="close"></button></div><div id="modalBody" class="scroll"></div><div id="modalBottom"></div></form></dialog>
+<div id="dropMask" hidden><i data-icon="upload"></i><strong data-t="drag"></strong></div>
+<div role="status" id="toast" hidden></div>
+</body></html>
